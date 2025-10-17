@@ -7,6 +7,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.panin.mobile_banking.feature.auth.dto.JwtResponse;
+import com.panin.mobile_banking.feature.auth.dto.LoginRequest;
+import com.panin.mobile_banking.feature.auth.dto.RefreshTokenRequest;
 import com.panin.mobile_banking.feature.auth.dto.RegisterRequest;
 import com.panin.mobile_banking.feature.auth.dto.VerifyRequest;
 
@@ -21,6 +24,17 @@ public class AuthController {
 
     private final AuthService authService;
 
+     @PostMapping("/refresh")
+    JwtResponse refreshToken(@Valid @RequestBody RefreshTokenRequest refreshTokenRequest) {
+        return authService.refreshToken(refreshTokenRequest);
+    }
+
+
+    @PostMapping("/login")
+    JwtResponse login(@RequestBody @Valid LoginRequest loginRequest) {
+        return authService.login(loginRequest);
+    }
+
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
     void register(@Valid @RequestBody RegisterRequest registerRequest) throws MessagingException{
@@ -32,8 +46,5 @@ public class AuthController {
     void verify(@Valid @RequestBody VerifyRequest verifyRequest){
         authService.verify(verifyRequest);
     }
-
-
-    
-    
+       
 }

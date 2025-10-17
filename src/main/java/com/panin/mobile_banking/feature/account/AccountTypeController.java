@@ -14,11 +14,9 @@ import lombok.RequiredArgsConstructor;
 public class AccountTypeController {
     
     private final AccountTypeService accountTypeService;
-
-    @PreAuthorize("hasRole('USER')")
+    @PreAuthorize("hasAuthority('SCOPE_ROLE_USER')")
     @GetMapping
     List<AccountTypeRespone> getAll(){
         return accountTypeService.findAll();
     }
-
 }

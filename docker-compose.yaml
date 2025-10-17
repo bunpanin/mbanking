@@ -1,4 +1,16 @@
 services:
+  mobile-banking-api:
+    image: "mobile-banking"
+    build: .
+    container_name: mobile_banking_api
+    ports:
+      - 16800:8080
+    volumes:
+      - /Users/citu/Documents/ITO_Panin/spring/Files/:/file-server/
+    networks:
+      - mobile-banking-net
+    depends_on:
+      - mobile-banking-db
   mobile-banking-db:
     image: postgres:16.3-bullseye
     container_name: mobile_banking_db
@@ -10,5 +22,10 @@ services:
       POSTGRES_DB: mobile_banking_db
     volumes:
       - mobile-banking-vol:/var/lib/postgresql/data
+    networks:
+      - mobile-banking-net
 volumes:
   mobile-banking-vol:
+networks:
+  mobile-banking-net:
+    driver: bridge

@@ -47,9 +47,6 @@ public class DataInit {
         roles.add(Role.builder().name("ADMIN").build());
         
         roleRepository.saveAll(roles);
-        // roleRepository.saveAll(List.of(
-
-        // ));
     }
 
     private void initUserData(){
@@ -75,9 +72,11 @@ public class DataInit {
 
             List<Role> roles = new ArrayList<>();
             // roles.add(roleRepository.findById(1).get());
-            roles.add(roleRepository.findById(4).get());
+            roles.add(roleRepository.findById(1).get());
+            roles.add(roleRepository.findById(2).orElseThrow());
+            roles.add(roleRepository.findById(3).orElseThrow());
+            roles.add(roleRepository.findById(4).orElseThrow());
             roles.add(roleRepository.findById(5).orElseThrow());
-
             user1.setRoles(roles);
 
             // save to database
